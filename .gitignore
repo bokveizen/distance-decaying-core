@@ -1,0 +1,47 @@
+# Build products and caches
+build/
+bin/
+__pycache__/
+*.py[cod]
+*.o
+*.out
+*.log
+.codex_logs/
+
+# Extracted release archives
+data/*.txt
+data/subgraphs_pokec/
+metric/
+Q1_Q2_running_time/precomputed_coreness_results/
+Q3_E1_influence/IC_simu/
+Q3_E1_influence/SIR_simu/
+
+# Generated experiment outputs
+Q1_Q2_running_time/output/
+Q1_Q2_running_time/log/
+Q1_Q2_running_time/breakdown_results/
+Q3_DDF_sensitivity/results_smoke/
+Q3_DDF_sensitivity/smoke_metrics/
+Q3_E1_influence/pipeline_im_results/**/k*_ratio*/
+Q3_E2_dense_subgraph/bin/
+Q3_E2_dense_subgraph/generated_graphs*/
+Q3_E2_dense_subgraph/metric*/
+Q3_E2_dense_subgraph/*_smoke/
+Q3_E2_dense_subgraph/heldout_tiebreak_ss_results/splits/
+Q3_E2_dense_subgraph/heldout_tiebreak_ss_results/train_bin/
+Q3_E2_dense_subgraph/heldout_tiebreak_ss_results/train_metrics/
+Q3_E3_landmark/landmark/
+Q3_E3_landmark/landmark_errors/
+Q4_scalability/bfs_seq/
+Q4_scalability/subgraphs/
+Q4_scalability/output/
+Q4_scalability/log/
+Q5_hyperparam/output/
+Q5_hyperparam/log/
+ours_approx/build/
+ours_approx/results/
+ours_approx/results_breakdown/
+
+# Local manuscript and packaging artifacts
+latex_ws/
+*.zip

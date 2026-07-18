@@ -1,0 +1,9 @@
+pokec_snowball_seed42_10000
+pokec_snowball_seed42_20000
+pokec_snowball_seed42_40000
+pokec_snowball_seed42_80000
+pokec_snowball_seed42_160000
+pokec_snowball_seed42_320000
+pokec_snowball_seed42_640000
+pokec_snowball_seed42_1280000
+soc-pokec

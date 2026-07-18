@@ -1,0 +1,13 @@
+family,selected_metric,count,frequency
+fcore,poly_5,47,0.39166666666666666
+fcore,poly_1,37,0.30833333333333335
+fcore,poly_10,18,0.15
+fcore,exp_10,7,0.058333333333333334
+fcore,exp_5,7,0.058333333333333334
+fcore,exp_2,4,0.03333333333333333
+khcore,khcore_6,52,0.43333333333333335
+khcore,khcore_1,24,0.2
+khcore,khcore_2,21,0.175
+khcore,khcore_4,9,0.075
+khcore,khcore_3,7,0.058333333333333334
+khcore,khcore_5,7,0.058333333333333334

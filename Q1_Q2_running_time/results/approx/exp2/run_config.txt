@@ -1,0 +1,9 @@
+discount_type=exp
+discount_param=2
+approx_sample_rate=0.01
+approx_seed=1
+approx_filter_radius=k-local
+k_global=2
+k_local=2
+threshold=0.01
+sampling=uncapped_ceil_rate_times_active_nodes

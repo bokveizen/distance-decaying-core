@@ -1,0 +1,5 @@
+key,value
+variant_factors,"minus5=0.95,selected=1.0,plus5=1.05"
+num_downstream_rows,7146
+num_structural_rows,4980
+elapsed_sec,10465.730

@@ -1,0 +1,7 @@
+config,discount_type,discount_param,complete_datasets,initial_centrality_avg_share_pct,initial_centrality_weighted_share_pct,incremental_node_removal_avg_share_pct,incremental_node_removal_weighted_share_pct,fallback_batch_removal_avg_share_pct,fallback_batch_removal_weighted_share_pct,fallback_recomputation_avg_share_pct,fallback_recomputation_weighted_share_pct,bookkeeping_other_avg_share_pct,bookkeeping_other_weighted_share_pct,total_running_time_ms_complete
+poly1,poly,1,23,9.690,20.819,71.291,39.881,0.221,0.001,16.520,37.884,2.278,1.415,359749655.250
+poly5,poly,5,22,1.912,3.655,93.671,92.549,0.049,0.000,2.118,2.173,2.250,1.622,789638884.877
+poly10,poly,10,20,1.213,1.509,95.331,96.800,0.051,0.000,1.127,0.204,2.278,1.487,546556738.284
+exp2,exp,2,22,3.724,6.441,86.571,83.223,0.116,0.001,7.041,8.330,2.547,2.006,448087770.608
+exp5,exp,5,22,2.012,3.833,93.744,93.419,0.057,0.000,1.838,0.815,2.350,1.933,756578994.050
+exp10,exp,10,20,1.766,2.495,94.707,95.045,0.039,0.000,1.284,0.598,2.204,1.862,330020758.524

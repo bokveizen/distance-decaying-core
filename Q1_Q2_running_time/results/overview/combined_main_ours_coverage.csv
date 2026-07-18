@@ -1,0 +1,7 @@
+config,discount_type,discount_param,result_dir,main_ours_logs,complete_datasets,missing_datasets,incomplete_datasets,crashed_or_no_running_time
+poly1,poly,1,Q1_Q2_running_time/breakdown_results/20260428_143355,23,23,,,
+poly5,poly,5,Q1_Q2_running_time/breakdown_results/20260428_143520,22,22,soc-lastfm,,
+poly10,poly,10,Q1_Q2_running_time/breakdown_results/poly10_20260601_134856/ours_approx/results_breakdown/20260428_143555,20,20,soc-youtube;soc-flickr;soc-lastfm,,
+exp2,exp,2,Q1_Q2_running_time/results/exact/exp2,23,22,soc-lastfm,soc-lastfm,soc-lastfm
+exp5,exp,5,Q1_Q2_running_time/breakdown_results/exp5_20260428_143639,22,22,soc-lastfm,,
+exp10,exp,10,Q1_Q2_running_time/breakdown_results/exp10_20260529_121045/ours_approx/results_breakdown/20260529_121045,20,20,soc-flickr;soc-lastfm;soc-youtube,,
