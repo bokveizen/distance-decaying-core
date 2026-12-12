@@ -100,3 +100,9 @@ python semi_supervised_landmark_eval.py \
 ```
 
 The retained outputs are under `semi_supervised_landmark_results/`.
+
+For each graph we draw 50,000 evaluation pairs and remove the union of
+all tuning pairs across five landmark budgets and five pair seeds. Reversed
+endpoints count as the same pair. Every method uses the same remaining
+27,090–49,981 pairs on that graph. The oracle columns are diagnostics.
+Use the SS columns for Tables 7 and 17.

@@ -246,6 +246,20 @@ def best_metric(metric_errors: dict[str, float], candidates: list[str]):
     return min(values, key=lambda item: (item[1], item[0]))
 
 
+def heldout_pairs(components, n_eval, n_train, budgets, seeds):
+    """Remove the union of all tuning pairs from the shared evaluation sample."""
+    u, v = sample_reachable_pairs(components, n_eval, seed=1000003)
+    tuning = set()
+    for budget in budgets:
+        for seed in seeds:
+            a, b = sample_reachable_pairs(components, n_train, seed=seed * 1009 + budget * 9176 + 17)
+            tuning.update(zip(a, b))
+    keep = np.array([pair not in tuning for pair in zip(u, v)], dtype=bool)
+    if not keep.any():
+        raise ValueError("No disjoint evaluation pairs remain")
+    return u[keep], v[keep]
+
+
 def evaluate_dataset(dataset: str, args):
     node_ids, node_to_idx, adj, graph = read_graph(args.data_dir / f"{dataset}.txt")
     components = connected_components(adj)
@@ -260,7 +274,7 @@ def evaluate_dataset(dataset: str, args):
         args.landmark_distance_chunk,
     )
 
-    eval_u, eval_v = sample_reachable_pairs(components, args.eval_pairs, seed=1000003)
+    eval_u, eval_v = heldout_pairs(components, args.eval_pairs, args.train_pairs, args.budgets, args.pair_seeds)
     eval_true = pair_distances(adj, eval_u, eval_v)
 
     test_detail_rows = []

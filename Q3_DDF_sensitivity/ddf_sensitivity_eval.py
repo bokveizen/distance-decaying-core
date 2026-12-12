@@ -254,10 +254,14 @@ def run_e1_influence(args, downstream_rows: list[dict], structural_rows: list[di
             delimiter=",",
             skip_header=True,
         )
+        # Keep the simulation file order used by semi_supervised_eval.py.
+        train = set(np.random.default_rng(int(row["seed"])).choice(
+            len(labels), size=int(row["num_train"]), replace=False))
+        labels = {u: score for i, (u, score) in enumerate(labels.items()) if i not in train}
         best_competitor = max(
-            float(row["khcore_all_spearman"]),
-            float(row["trussness_all_spearman"]),
-            float(row["cliqueness_all_spearman"]),
+            float(row["khcore_heldout_spearman"]),
+            float(row["trussness_heldout_spearman"]),
+            float(row["cliqueness_heldout_spearman"]),
         )
         instance = f"{dataset}|p={float(row['p']):.2f}|seed={int(row['seed'])}"
         for variant, metric_name in variant_names.items():
@@ -557,7 +561,7 @@ def run_e3_landmark(args, downstream_rows: list[dict], structural_rows: list[dic
             metric_cache[metric] = landmark.load_metric_scores(metric_path.parent.parent, dataset, metric, node_to_idx)
         landmark_sets, unique_landmarks = landmark.build_landmark_sets(metric_cache, landmark.LANDMARK_BUDGETS, landmark.TIE_SEEDS)
         landmark_distances, landmark_to_row = landmark.landmark_distance_matrix(graph, unique_landmarks, 512)
-        eval_u, eval_v = landmark.sample_reachable_pairs(components, 50000, seed=1000003)
+        eval_u, eval_v = landmark.heldout_pairs(components, 50000, 5000, landmark.LANDMARK_BUDGETS, range(5))
         eval_true = landmark.pair_distances(adj, eval_u, eval_v)
         eval_error = defaultdict(dict)
         for budget in landmark.LANDMARK_BUDGETS:
@@ -611,9 +615,9 @@ def table_competitors() -> dict[str, float]:
     e1 = pd.read_csv(ROOT / "Q3_E1_influence" / "semi_supervised_results_q3e1_revision" / "summary_by_dataset.csv")
     e1 = e1[(e1["model"] == "IC") & (e1["selection_scope"] == "setting")]
     competitors["influence_ic"] = max(
-        float(e1["khcore_all_spearman_mean"].mean()),
-        float(e1["trussness_all_spearman_mean"].mean()),
-        float(e1["cliqueness_all_spearman_mean"].mean()),
+        float(e1["khcore_heldout_spearman_mean"].mean()),
+        float(e1["trussness_heldout_spearman_mean"].mean()),
+        float(e1["cliqueness_heldout_spearman_mean"].mean()),
     )
 
     pipe = pd.read_csv(
@@ -628,7 +632,6 @@ def table_competitors() -> dict[str, float]:
         float(pipe["trussness_mean"].mean()),
         float(pipe["cliqueness_mean"].mean()),
         float(pipe["khcore_auto_mean"].mean()),
-        float(pipe["random_mean"].mean()),
     )
 
     er = pd.read_csv(ROOT / "Q3_E2_dense_subgraph" / "semi_supervised_synthetic_scaled2000_results" / "summary_overall.csv")
@@ -636,7 +639,7 @@ def table_competitors() -> dict[str, float]:
     competitors["dense_subgraph_er"] = float(er_comp["mean_auroc"].max())
 
     dsd = pd.read_csv(ROOT / "Q3_E2_dense_subgraph" / "heldout_tiebreak_ss_results" / "eval_detail.csv")
-    dsd = dsd[dsd["method"].isin(["trussness", "cliqueness", "random_mean", "khcore_ss"])]
+    dsd = dsd[dsd["method"].isin(["trussness", "cliqueness", "khcore_ss"])]
     competitors["dense_subgraph_pipeline"] = float(dsd.groupby("method")["norm_test_avg_degree"].mean().max())
 
     lm = pd.read_csv(ROOT / "Q3_E3_landmark" / "semi_supervised_landmark_results" / "summary_overall.csv")

@@ -1,0 +1,11 @@
+model,selection_scope,dataset,method,heldout_spearman
+IC,setting,ca-CondMat,norm6,0.95222164624157
+IC,setting,soc-epinions,norm6,0.9658605710290198
+IC,setting,soc-wiki-Vote,norm6,0.9709156827426568
+IC,setting,web-BerkStan,norm6,0.4759952883724003
+IC,setting,web-edu,norm6,0.5504899151736381
+IC,setting,web-google,norm6,0.8189599932558945
+IC,setting,web-indochina-2004,norm6,0.7132033956129058
+IC,setting,web-polblogs,norm6,0.8627552490266371
+IC,setting,web-spam,norm6,0.980833554045094
+IC,setting,web-webbase-2001,norm6,0.8245661203367805

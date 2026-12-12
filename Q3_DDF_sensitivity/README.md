@@ -26,3 +26,20 @@ Tracked outputs:
 
 Generated metric files, temporary binaries, and held-out train-edge graphs are
 ignored because they are large and reproducible from the script.
+
+## Tables 8 and 14
+
+Run from the repository root. After extracting the precomputed scores, use
+`python3 Q3_DDF_sensitivity/ensemble.py metric/web-polblogs` to print one
+normalized ensemble score per node. Each of the six score vectors is divided
+by its maximum before averaging. An all-zero vector contributes zero.
+
+Run `python3 Q3_DDF_sensitivity/ensemble.py` without arguments to aggregate
+the saved evaluation rows in `ensemble/`. These rows record the performance
+of the ensemble by graph and budget or by synthetic setting. Spread and
+density gains use ratios to the unrestricted and default baselines,
+respectively, before averaging. This command does not rerun the simulations.
+
+For the perturbation results we recomputed IC on the held-out 95% of nodes
+and landmark error on the shared held-out pairs. We retained the other
+three evaluations and structural measurements from the original runs.
