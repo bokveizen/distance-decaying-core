@@ -1,4 +1,4 @@
-"""Tables 3 and 12. Run after make extract-data extract-precomputed."""
+"""Tables 3, 12 and 44. Run after make extract-data extract-precomputed."""
 from pathlib import Path
 from collections import Counter
 import networkx as nx
@@ -16,8 +16,20 @@ def scores(graph, metric):
 
 
 def counts():
+    """Count distinct scores on graph nodes, rounding only DDFs for these tables."""
     for graph in DATASETS:
-        yield graph, {m: len(set(scores(graph, m).values())) for m in KHCORE_METRICS + FCORE_METRICS}
+        with (ROOT / "data" / (graph + ".txt")).open() as edges:
+            nodes = {int(u) for line in edges for u in line.split()[:2]}
+        row = {}
+        for metric in KHCORE_METRICS + FCORE_METRICS:
+            values = scores(graph, metric)
+            if values.keys() != nodes:
+                raise ValueError(f"Node IDs differ from graph for {graph}/{metric}")
+            if metric in KHCORE_METRICS:
+                row[metric] = len(set(values.values()))
+            else:
+                row[metric] = len({format(x, ".6g") for x in values.values()})
+        yield graph, row
 
 
 def case():
@@ -35,10 +47,15 @@ def case():
 
 
 if __name__ == "__main__":
-    print("Distinct archived scores, full precision (see PAPER_RESULTS.md for differences)")
-    for graph, counts_by_metric in counts():
-        print(graph, *(max(counts_by_metric[m] for m in family)
-                        for family in (KHCORE_METRICS, FCORE_METRICS)))
+    detailed = pd.DataFrame.from_dict(dict(counts()), orient="index")
+    print("Table 44. Distinct scores by configuration (six significant digits for DDFs)")
+    print(detailed.to_string())
+    maxima = pd.DataFrame({"(k,h)": detailed[KHCORE_METRICS].max(axis=1),
+                           "(k,f)": detailed[FCORE_METRICS].max(axis=1)})
+    print("Table 12. Largest count per family")
+    print(maxima.to_string())
+    assert (maxima["(k,f)"] > 2 * maxima["(k,h)"]).all()
+    print("Table 3. IDCN case study")
     tied = case()
     rho = tied.f.corr(tied.influence, method="spearman")
     print("Tied nodes", len(tied), "Spearman", rho)
