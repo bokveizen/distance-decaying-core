@@ -36,10 +36,14 @@ decay_type=$1
 decay_param=$2
 p_output="${SCRIPT_DIR}/output/${decay_type}_${decay_param}"
 p_log="${SCRIPT_DIR}/log/${decay_type}_${decay_param}"
-mkdir -p $p_output
-mkdir -p $p_log
+mkdir -p "$p_output"
+mkdir -p "$p_log"
+if (( $# > 2 )); then
+    dataset_list=("${@:3}")
+fi
 
 config_list=(
+    "2 2 0.01"
     "1 2 0.01"
     "3 2 0.01"
     "2 1 0.01"

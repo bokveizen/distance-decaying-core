@@ -109,7 +109,7 @@ Run either binary with `--help` for the full option list. Graphs are undirected 
 - Full benchmark runs are computationally expensive; several exact large-graph runs require days.
 - Sampling-Approx initializes or rebuilds its sample with `ceil(0.01 * active_nodes)` sampled targets. Between rebuilds it maintains samples as nodes leave.
 - Generated graphs, logs, binaries, and repeated raw outputs are intentionally excluded.
-- See [the results index](PAPER_RESULTS.md) for coverage of Tables 12 and 44 and the limitation for Figure 4.
+- See [the results index](PAPER_RESULTS.md) for coverage of Tables 12 and 44 and [Figure 4](Q5_hyperparam/README.md) for the recovered summaries and new benchmarks.
 - The third-party KHCore implementation is documented in [THIRD_PARTY.md](THIRD_PARTY.md).
 - The repository is mixed-license: project code is MIT, while the derived KHCore files remain GPL-2.0. See [LICENSE_SCOPE.md](LICENSE_SCOPE.md).
 

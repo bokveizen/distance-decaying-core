@@ -26,6 +26,12 @@ def check_pair_split():
 
 def check():
     check_pair_split()
+    fig4 = pd.read_csv(ROOT / "Q5_hyperparam/figure4_summary.csv").set_index(["parameter", "setting"])
+    expected = pd.MultiIndex.from_product([["GF", "LF", "FB"], ["decrease", "increase"]])
+    assert fig4.index.equals(expected)
+    assert (fig4["min"] <= fig4["mean"]).all() and (fig4["mean"] <= fig4["max"]).all()
+    np.testing.assert_allclose(fig4["mean"], [1.020, 1.249, 1.047, 1.125, 1.438, 1.704])
+    np.testing.assert_allclose(fig4["std"], [.050, .405, .127, .181, .411, .634])
     runtime = ROOT / "Q1_Q2_running_time/results"
     t = pd.read_csv(runtime / "published_runtime.csv")
     assert len(t) == 138 and not t.duplicated(["graph", "ddf"]).any()

@@ -2,7 +2,7 @@
 
 Use the [12-page paper](paper/camera-ready.pdf) for numbering. The
 [extended version](paper/full-paper.pdf) adds details from page 13.
-Both PDFs come from manuscript revision 995aed4. Run commands from the
+Both PDFs come from manuscript revision 33991a8. Run commands from the
 repository root after installing the README dependencies.
 
 ## Quick checks
@@ -36,13 +36,10 @@ Figures 1–2 illustrate the definitions and algorithm.
 | Table 13 | Count selected functions in influence detail, real evaluation detail and landmark selection rows. See scripts/validate_camera_ready.py. |
 | Table 15 | scripts/paired_intervals.py resamples paired graph means 10,000 times with seed 2027. For synthetic graphs, resample instances within each setting. Lower landmark error is better. |
 | Figure 3 | [Scalability](Q4_scalability/README.md) plots saved Pokec runs. |
-| Figure 4 | [Hyperparameter runner](Q5_hyperparam/README.md) supports new measurements. The original plot observations are unavailable. |
+| Figure 4 | [Hyperparameter sensitivity](Q5_hyperparam/README.md) includes summaries recovered from the published plot, a redraw script and a runner for new measurements. Original per-graph timings are unavailable. |
 
-## Known differences
+## Measurement coverage
 
-- Table 15. The original pooled real-density lower bound is
-  −0.0011479391. At four decimals this gives −0.0011, while the paper
-  reports −0.0012. The interval includes zero in either case.
 - Historical runtime, memory and approximation values are observations
   from separate runs. The quick checks verify saved results. Full reruns
   can take days and depend on hardware. Coverage of the extended appendix

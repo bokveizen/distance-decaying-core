@@ -1,0 +1,7 @@
+parameter,setting,min,max,mean,std
+GF,decrease,0.904,1.189,1.020,0.050
+GF,increase,0.982,2.810,1.249,0.405
+LF,decrease,0.951,1.565,1.047,0.127
+LF,increase,0.917,1.683,1.125,0.181
+FB,decrease,0.800,2.720,1.438,0.411
+FB,increase,1.188,4.093,1.704,0.634
