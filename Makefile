@@ -104,6 +104,8 @@ validate-archives:
 
 validate-paper-artifact:
 	python3 scripts/validate_paper_artifact.py
+	python3 scripts/validate_camera_ready.py
+	sha256sum -c paper/SHA256SUMS
 
 clean:
 	rm -rf $(BUILD_DIR) ours_approx/build
@@ -117,3 +119,6 @@ build/truncated: src/truncated.cpp
 smoke-truncation: truncation
 	$(CXX) $(SERIAL_FLAGS) tests/truncation_reference.cpp -o build/truncation_reference
 	OMP_NUM_THREADS=2 python3 tests/test_truncation.py
+
+.PHONY: validate
+validate: smoke smoke-approx smoke-truncation validate-paper-artifact

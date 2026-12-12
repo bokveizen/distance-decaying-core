@@ -28,3 +28,10 @@ datasets; users should consult the source repository's terms before further
 redistribution.
 
 `DATASETS.sha256` records the checksum of every uncompressed graph and statistics file. `ARTIFACTS.sha256` at the repository root records checksums for the compressed archives.
+
+For Network Repository inputs see the [data policy and Creative Commons
+Attribution-ShareAlike terms](https://networkrepository.com/policy.php).
+Credit Ryan A. Rossi and Nesreen K. Ahmed, *The Network Data Repository
+with Interactive Graph Analytics and Visualization*, AAAI 2015, and the
+individual graph sources cited in Table 1. Preserve the original notices.
+See the preprocessing and derived subgraph descriptions above.

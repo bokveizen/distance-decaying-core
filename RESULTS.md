@@ -18,3 +18,10 @@ This release keeps compact result files that directly support the reported table
 - `Q4_scalability/results/run_config.txt` and `source_manifest.txt`: the configuration and source provenance for the Pokec results.
 
 See [PAPER_RESULTS.md](PAPER_RESULTS.md) for the manuscript-to-file map and reproduction commands.
+
+## Camera-ready measurements
+
+- In Q1_Q2_running_time/results, published_runtime.csv and published_peak_mb.csv transcribe the rounded paper tables. O.O.T. denotes a timeout. N/A denotes an unavailable ratio. The paired columns such as noLF_s and LF give disabled-component time and the factor relative to exact time.
+- In mechanisms, removal_counts.csv compares reported counts with run logs. The historical fallback column includes early termination. one_hop_stages.csv records hits and attempts by removal phase. Of 37 configurations with early and late observations, 34 show lower late hit rates.
+- In Q4_scalability/results/resources.csv, total_s is algorithm time. process_elapsed_s includes process overhead when available. nested_refresh_s overlaps updates. The exact filter check time is rounded to seconds and included in overall time. Subtract initialization, filter checks and batch rebuild from total time for the residual in Table 11. Missing measurements remain blank.
+- Q4_truncation/results and Q3_DDF_sensitivity/ensemble contain the saved bounded-hop and label-free evaluations. See the [paper index](PAPER_RESULTS.md) for aggregation and limitations.

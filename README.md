@@ -1,6 +1,10 @@
 # Distance-Decaying Core Decomposition
 
-This anonymous artifact contains the implementation and experiment workflows for distance-decaying core decomposition. It includes the exact Naive and BiFiPeel algorithms, the preliminary uncapped 1% sampling approximation, downstream evaluation pipelines, compact paper-result CSVs, and compressed experiment inputs.
+**KDD 2027** · Fanchen Bu, Atsushi Miyauchi, Yeongho Kim, Jaewan Chun, Kijung Shin and Francesco Bonchi
+
+[Proceedings draft (12 pages)](paper/camera-ready.pdf) · [Full paper with extended appendix](paper/full-paper.pdf) · [Results and known differences](PAPER_RESULTS.md) · [Citation](CITATION.cff)
+
+BiFiPeel computes exact distance-decaying cores. This repository also includes naive peeling, sampling, bounded-hop truncation, and experiments on influence, dense subgraphs and shortest-path landmarks.
 
 ## Requirements
 
@@ -28,6 +32,16 @@ Build all C++ tools:
 
 ```bash
 make all
+make validate
+make validate-archives
+```
+
+The validation targets check the toy graph, saved results, paper checksums and archives. To try all three methods on a small graph, run the following commands from the repository root.
+
+```bash
+build/Q1_Q2_running_time/main_ours -i tests/data/toy_graph.txt -o /tmp/exact.txt -d poly -p 1
+ours_approx/build/main_ours_approx -i tests/data/toy_graph.txt -o /tmp/sample.txt --approx-sample-rate 0.40 --approx-seed 1
+build/truncated tests/data/toy_graph.txt /tmp/truncated.txt poly 10 2
 ```
 
 Run the deterministic exact-algorithm smoke test:
@@ -38,10 +52,10 @@ make smoke
 
 The smoke test runs Naive and BiFiPeel on `tests/data/toy_graph.txt` with `f(d)=1/d` and verifies that their coreness outputs are identical.
 
-Check the two approximate variants and the uncapped sample-count rule with:
+Run the sampling and bounded-hop tests separately with the commands below.
 
 ```bash
-make smoke-approx
+make smoke-approx smoke-truncation
 ```
 
 ## Data And Precomputed Inputs
@@ -72,6 +86,7 @@ See [data/README.md](data/README.md) and `ARTIFACTS.sha256` for archive contents
 - `Q3_E2_dense_subgraph/`: synthetic AUROC and real-graph Charikar-peeling pipelines.
 - `Q3_E3_landmark/`: shortest-path landmark evaluation.
 - `Q3_DDF_sensitivity/`: local DDF-parameter sensitivity analysis.
+- `Q4_truncation/`: bounded-hop approximation and experiments.
 - `Q4_scalability/`: LastFM/Pokec scalability workflows and compact final results.
 - `Q5_hyperparam/`: BiFiPeel hyperparameter sensitivity runner.
 - `ours_approx/`: exact-versus-sampling approximation benchmark harness.
@@ -92,9 +107,9 @@ Run either binary with `--help` for the full option list. Graphs are undirected 
 ## Reproducibility Notes
 
 - Full benchmark runs are computationally expensive; several exact large-graph runs require days.
-- Sampling-Approx always uses `ceil(0.01 * active_nodes)` sampled targets; this release contains no fixed sample-count cap.
+- Sampling-Approx initializes or rebuilds its sample with `ceil(0.01 * active_nodes)` sampled targets. Between rebuilds it maintains samples as nodes leave.
 - Generated graphs, logs, binaries, and repeated raw outputs are intentionally excluded.
-- The retained CSV files are sufficient to inspect and re-aggregate the reported results without carrying the full multi-gigabyte working directory.
+- See [the results index](PAPER_RESULTS.md) for coverage, including the limitations for Tables 3 and 12 and Figure 4.
 - The third-party KHCore implementation is documented in [THIRD_PARTY.md](THIRD_PARTY.md).
 - The repository is mixed-license: project code is MIT, while the derived KHCore files remain GPL-2.0. See [LICENSE_SCOPE.md](LICENSE_SCOPE.md).
 

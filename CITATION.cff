@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the KDD 2027 paper when using this software."
+title: "Distance-Decaying Core Decomposition"
+type: software
+authors: &authors
+  - {family-names: Bu, given-names: Fanchen}
+  - {family-names: Miyauchi, given-names: Atsushi}
+  - {family-names: Kim, given-names: Yeongho}
+  - {family-names: Chun, given-names: Jaewan}
+  - {family-names: Shin, given-names: Kijung}
+  - {family-names: Bonchi, given-names: Francesco}
+repository-code: "https://github.com/bokveizen/distance-decaying-core"
+preferred-citation:
+  type: conference-paper
+  title: "Distance-Decaying Core Decomposition"
+  authors: *authors
+  collection-title: "Proceedings of the ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '27)"
+  year: 2027
+  doi: "10.1145/3862868.3871342"

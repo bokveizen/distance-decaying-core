@@ -1,0 +1,4 @@
+mode,n,total_s,initial_s,peak_memory_logged_MB,process_elapsed_s,historical_workers,historical_build,historical_machine,updates_s,batch_removal_s,batch_rebuild_s,other_s,nested_refresh_s,initial_sampled_targets,top_level_sum_residual_s,nested_refresh_pct_total,uncapped_confirmed,filter_checks_s
+exact,320000,499030.861153,14580.219649,4443.26,,unknown,unknown,unknown,449364.783433,2.969182,34286.321798,796.567091,405830.741211,,0.0,81.32377630380151,True,8162
+approximate,640000,200131.688838,743.097945,39298.79,200151.16,unknown,unknown,unknown,197397.632892,4.80789,1931.793817,54.356294,196340.950135,6400.0,2.9103830456733704e-11,98.10587782224307,True,
+approximate,320000,39748.091993,150.734062,11230.41,39755.54,unknown,unknown,unknown,39179.110169,2.108082,401.856842,14.282838,38955.88467,3200.0,0.0,98.00692993480162,True,
