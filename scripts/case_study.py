@@ -40,8 +40,16 @@ if __name__ == "__main__":
         print(graph, *(max(counts_by_metric[m] for m in family)
                         for family in (KHCORE_METRICS, FCORE_METRICS)))
     tied = case()
-    print("Tied nodes", len(tied), "Spearman", tied.f.corr(tied.influence, method="spearman"))
+    rho = tied.f.corr(tied.influence, method="spearman")
+    print("Tied nodes", len(tied), "Spearman", rho)
     print(tied.loc[[5211, 6179]])
-    print("At maximum score:", (tied.f == tied.f.max()).sum(), "nodes. Breaking ties by ascending ID.")
-    ranked = tied.sort_index().sort_values("f", kind="stable", ascending=False)
-    print(pd.DataFrame([ranked.head(10).mean(), ranked.tail(10).mean()], index=["top", "bottom"]))
+    # Table 3 illustrates differences within a hop-core tie at the extremes of IC influence.
+    ranked = tied.sort_index().sort_values("influence", kind="stable", ascending=False)
+    means = pd.DataFrame([ranked.head(10).mean(), ranked.tail(10).mean()],
+                         index=["top", "bottom"])[["N1", "f", "influence"]]
+    print("Top and bottom ten by mean IC influence (p=.08)")
+    print(means)
+    expected = pd.DataFrame([[24.9, 23.30, 470.86], [6.0, 10.42, 60.61]],
+                            index=means.index, columns=means.columns)
+    pd.testing.assert_frame_equal(means.round(2), expected)
+    assert len(tied) == 103 and round(rho, 3) == .982
