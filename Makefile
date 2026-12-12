@@ -107,3 +107,13 @@ validate-paper-artifact:
 
 clean:
 	rm -rf $(BUILD_DIR) ours_approx/build
+
+.PHONY: truncation smoke-truncation
+all: truncation
+truncation: build/truncated
+build/truncated: src/truncated.cpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) -o $@ $<
+smoke-truncation: truncation
+	$(CXX) $(SERIAL_FLAGS) tests/truncation_reference.cpp -o build/truncation_reference
+	OMP_NUM_THREADS=2 python3 tests/test_truncation.py

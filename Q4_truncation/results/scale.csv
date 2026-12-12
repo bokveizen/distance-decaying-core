@@ -1,0 +1,5 @@
+dataset,nodes,edges,ddf,H,algorithm_seconds,spearman
+soc-delicious,536108,1365961,poly10,2,153.2,0.987
+soc-youtube,495957,1936748,poly10,2,2379.9,
+Pokec-320K,320000,5391626,poly10,2,2149.7,
+Pokec-640K,640000,12609464,poly10,2,8638.6,
