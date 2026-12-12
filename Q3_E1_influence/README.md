@@ -82,7 +82,7 @@ python read_res.py
 ### 4. Run the semi-supervised evaluation
 
 ```bash
-python semi_supervised_eval.py
+python semi_supervised_eval.py --output-dir semi_supervised_results_q3e1_revision
 ```
 
 This script assumes:
@@ -168,3 +168,9 @@ python summarize_pipeline_kgrid.py "$root"
 
 The retained aggregate outputs are under
 `pipeline_im_results/ic10_pipeline_ratio020025030_kgrid_multiseed5_rr2000_5000_20000/`.
+
+For Tables 2 and 16 filter the dataset summaries to selection_scope=setting
+and train_ratio=0.05. Select using the sampled nodes only. Every tuned and
+fixed score uses the same remaining nodes for evaluation. The *_heldout_*
+columns replace the earlier *_all_* columns. Use the dataset means with
+equal graph weights. The dataset selection scope is an additional diagnostic.

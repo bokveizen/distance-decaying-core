@@ -319,6 +319,10 @@ def main():
                             metric_arrays_all = setting["metrics"]
                             train_indices = train_indices_by_p[p_value]
                             labels_train = labels_all[train_indices]
+                            heldout = np.ones(len(labels_all), dtype=bool)
+                            heldout[train_indices] = False
+                            if heldout.sum() < 2:
+                                raise ValueError("At least two held-out nodes are required")
 
                             row = {
                                 "model": model,
@@ -353,15 +357,15 @@ def main():
                                     frequency_key = (model, dataset, selection_scope, p_value, ratio_key, family_name)
                                     frequency_counter[frequency_key][best_metric] += 1
 
-                                all_score = correlation_score(
-                                    labels_all,
-                                    metric_arrays_all[best_metric],
+                                heldout_score = correlation_score(
+                                    labels_all[heldout],
+                                    metric_arrays_all[best_metric][heldout],
                                     args.correlation,
                                 )
 
                                 row[f"{family_name}_metric"] = best_metric
                                 row[f"{family_name}_train_{args.correlation}"] = train_score
-                                row[f"{family_name}_all_{args.correlation}"] = all_score
+                                row[f"{family_name}_heldout_{args.correlation}"] = heldout_score
 
                             for metric_name in FIXED_METRICS:
                                 row[f"{metric_name}_train_{args.correlation}"] = correlation_score(
@@ -369,9 +373,9 @@ def main():
                                     metric_arrays_all[metric_name][train_indices],
                                     args.correlation,
                                 )
-                                row[f"{metric_name}_all_{args.correlation}"] = correlation_score(
-                                    labels_all,
-                                    metric_arrays_all[metric_name],
+                                row[f"{metric_name}_heldout_{args.correlation}"] = correlation_score(
+                                    labels_all[heldout],
+                                    metric_arrays_all[metric_name][heldout],
                                     args.correlation,
                                 )
 
@@ -392,15 +396,15 @@ def main():
                             summary_row[f"{family_name}_train_{args.correlation}_mean"] = safe_mean(
                                 [row[f"{family_name}_train_{args.correlation}"] for row in setting_rows]
                             )
-                            summary_row[f"{family_name}_all_{args.correlation}_mean"] = safe_mean(
-                                [row[f"{family_name}_all_{args.correlation}"] for row in setting_rows]
+                            summary_row[f"{family_name}_heldout_{args.correlation}_mean"] = safe_mean(
+                                [row[f"{family_name}_heldout_{args.correlation}"] for row in setting_rows]
                             )
                         for metric_name in FIXED_METRICS:
                             summary_row[f"{metric_name}_train_{args.correlation}_mean"] = safe_mean(
                                 [row[f"{metric_name}_train_{args.correlation}"] for row in setting_rows]
                             )
-                            summary_row[f"{metric_name}_all_{args.correlation}_mean"] = safe_mean(
-                                [row[f"{metric_name}_all_{args.correlation}"] for row in setting_rows]
+                            summary_row[f"{metric_name}_heldout_{args.correlation}_mean"] = safe_mean(
+                                [row[f"{metric_name}_heldout_{args.correlation}"] for row in setting_rows]
                             )
                         summary_rows.append(summary_row)
                         dataset_grouped_rows[(model, dataset, selection_scope, ratio_key)].append(summary_row)
@@ -417,15 +421,15 @@ def main():
             dataset_row[f"{family_name}_train_{args.correlation}_mean"] = safe_mean(
                 [row[f"{family_name}_train_{args.correlation}_mean"] for row in rows]
             )
-            dataset_row[f"{family_name}_all_{args.correlation}_mean"] = safe_mean(
-                [row[f"{family_name}_all_{args.correlation}_mean"] for row in rows]
+            dataset_row[f"{family_name}_heldout_{args.correlation}_mean"] = safe_mean(
+                [row[f"{family_name}_heldout_{args.correlation}_mean"] for row in rows]
             )
         for metric_name in FIXED_METRICS:
             dataset_row[f"{metric_name}_train_{args.correlation}_mean"] = safe_mean(
                 [row[f"{metric_name}_train_{args.correlation}_mean"] for row in rows]
             )
-            dataset_row[f"{metric_name}_all_{args.correlation}_mean"] = safe_mean(
-                [row[f"{metric_name}_all_{args.correlation}_mean"] for row in rows]
+            dataset_row[f"{metric_name}_heldout_{args.correlation}_mean"] = safe_mean(
+                [row[f"{metric_name}_heldout_{args.correlation}_mean"] for row in rows]
             )
         dataset_rows.append(dataset_row)
 
@@ -465,7 +469,7 @@ def main():
             for field in (
                 f"{family_name}_metric",
                 f"{family_name}_train_{args.correlation}",
-                f"{family_name}_all_{args.correlation}",
+                f"{family_name}_heldout_{args.correlation}",
             )
         ]
         + [
@@ -473,7 +477,7 @@ def main():
             for metric_name in fixed_metric_order
             for field in (
                 f"{metric_name}_train_{args.correlation}",
-                f"{metric_name}_all_{args.correlation}",
+                f"{metric_name}_heldout_{args.correlation}",
             )
         ],
     )
@@ -494,7 +498,7 @@ def main():
             for family_name in family_order
             for field in (
                 f"{family_name}_train_{args.correlation}_mean",
-                f"{family_name}_all_{args.correlation}_mean",
+                f"{family_name}_heldout_{args.correlation}_mean",
             )
         ]
         + [
@@ -502,7 +506,7 @@ def main():
             for metric_name in fixed_metric_order
             for field in (
                 f"{metric_name}_train_{args.correlation}_mean",
-                f"{metric_name}_all_{args.correlation}_mean",
+                f"{metric_name}_heldout_{args.correlation}_mean",
             )
         ],
     )
@@ -515,7 +519,7 @@ def main():
             for family_name in family_order
             for field in (
                 f"{family_name}_train_{args.correlation}_mean",
-                f"{family_name}_all_{args.correlation}_mean",
+                f"{family_name}_heldout_{args.correlation}_mean",
             )
         ]
         + [
@@ -523,7 +527,7 @@ def main():
             for metric_name in fixed_metric_order
             for field in (
                 f"{metric_name}_train_{args.correlation}_mean",
-                f"{metric_name}_all_{args.correlation}_mean",
+                f"{metric_name}_heldout_{args.correlation}_mean",
             )
         ],
     )
