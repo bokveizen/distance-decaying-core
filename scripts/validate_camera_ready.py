@@ -7,9 +7,25 @@ import pandas as pd
 from paired_intervals import compare, INFLUENCE, LANDMARK, ROOT
 sys.path.insert(0, str(ROOT))
 from Q3_DDF_sensitivity.ensemble import aggregate, combine, MEMBERS
+from Q3_E3_landmark.semi_supervised_landmark_eval import heldout_pairs, sample_reachable_pairs
+
+
+def check_pair_split():
+    components = [list(range(20)), list(range(20, 31))]
+    budgets, seeds = [5, 10], [0, 1]
+    sample = set(zip(*sample_reachable_pairs(components, 180, seed=1000003)))
+    tuning = set()
+    for budget in budgets:
+        for seed in seeds:
+            pairs = sample_reachable_pairs(components, 25, seed=seed * 1009 + budget * 9176 + 17)
+            tuning.update(zip(*pairs))
+    test = set(zip(*heldout_pairs(components, 180, 25, budgets, seeds)))
+    assert test == sample - tuning and 0 < len(test) < len(sample)
+    assert all(a < b for a, b in test)
 
 
 def check():
+    check_pair_split()
     runtime = ROOT / "Q1_Q2_running_time/results"
     t = pd.read_csv(runtime / "published_runtime.csv")
     assert len(t) == 138 and not t.duplicated(["graph", "ddf"]).any()
@@ -54,6 +70,12 @@ def check():
     ci = compare().set_index("comparison")
     np.testing.assert_allclose(ci.loc[["IC", "SIR"], ["low", "high"]],
                                [[.014,.083], [-.013,.073]], atol=.0005)
+    comparisons = [f"spread {b} vs khcore_auto" for b in (5, 10, 20)]
+    comparisons += ["density pooled vs khcore_ss", "landmark error"]
+    np.testing.assert_allclose(ci.loc[comparisons, ["mean", "low", "high"]],
+                               [[.0023,-.0090,.0135], [.0034,-.0004,.0079],
+                                [.0037,-.0006,.0086], [.0131,-.0011,.0320],
+                                [-.0346,-.0828,-.0024]], atol=.00005)
     planted = ci[ci.index.str.startswith("2000_")]
     assert len(planted) == 12 and (planted.low > 0).sum() == 9 and (planted.high < 0).sum() == 1
     print("Compact camera-ready checks passed. See PAPER_RESULTS.md for coverage and known differences.")

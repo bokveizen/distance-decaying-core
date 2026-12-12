@@ -49,6 +49,9 @@ Figures 1–2 illustrate the definitions and algorithm.
   distance-decaying counts, with 12,326 on EPNN versus 12,327 in print.
   The script reports full stored precision. The more-than-twofold
   difference holds across all ten graphs.
+- Table 15. The original pooled real-density lower bound is
+  −0.0011479391. At four decimals this gives −0.0011, while the paper
+  reports −0.0012. The interval includes zero in either case.
 - Historical runtime, memory and approximation values are observations
   from separate runs. The quick checks verify saved results. Full reruns
   can take days and depend on hardware. Coverage of the extended appendix
