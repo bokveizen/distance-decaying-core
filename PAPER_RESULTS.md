@@ -19,7 +19,7 @@ The first three commands use toy inputs and saved measurements. Extraction
 is needed for the case study and for rerunning evaluation from scores.
 For exact peeling and filters (Algorithms 1–5), start with `make core`,
 `src/` and the [runtime guide](Q1_Q2_running_time/README.md).
-Figures 1–2 illustrate the definitions and algorithm.
+[Figure 1](tests/data/figure1.txt) can be run with the polynomial exponent set to 4 as shown in the [quick start](README.md#quick-start). Both exact solvers give a minimum path score of 1.08658 (1.09 rounded to two decimals). The paper labels the lower endpoint 1.10. The ranking of the three structures is unchanged. Figure 2 illustrates the filters.
 
 | Paper | How to inspect or reproduce it |
 | --- | --- |
