@@ -1,3 +1,9 @@
+// Derived from BITDataScience/khcore under GNU GPL version 2.
+// Modified for Distance-Decaying Core Decomposition.
+// 2025-08-25, 2025-08-28, 2026-04-10: adapted the baseline's diagnostics
+// and integrated it into the experiment build.
+// 2026-12-14: added this attribution and modification record.
+// See THIRD_PARTY.md and LICENSES/GPL-2.0-only.txt.
 
 #include "KHCore.h"
 using namespace std;

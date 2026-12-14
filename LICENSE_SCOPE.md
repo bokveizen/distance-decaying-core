@@ -9,4 +9,6 @@ remain licensed under GPL-2.0. See `THIRD_PARTY.md` and
 `LICENSES/GPL-2.0-only.txt`.
 
 Dataset archives and generated result data are not relicensed by the project
-software license. Their provenance is documented in `data/README.md`.
+software license. Their provenance is documented in [the data guide](data/README.md) and [dataset credits](data/ATTRIBUTION.md).
+The paper PDFs and the figure reproduced from the paper carry their own
+publication notices and are outside the software license.
