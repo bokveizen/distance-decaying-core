@@ -122,3 +122,7 @@ smoke-truncation: truncation
 
 .PHONY: validate
 validate: smoke smoke-approx smoke-truncation validate-paper-artifact
+
+.PHONY: smoke-sensitivity
+smoke-sensitivity:
+	OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python3 tests/sensitivity_smoke.py

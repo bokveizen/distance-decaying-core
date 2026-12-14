@@ -2,6 +2,7 @@
 """Semi-supervised evaluation for synthetic planted dense-subgraph detection."""
 
 import argparse
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,8 @@ from sklearn.metrics import roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.append(str(ROOT / "scripts"))
+from experiment_output import rerun_directory
 
 KHCORE_METRICS = [f"khcore_{depth}" for depth in range(1, 7)]
 FCORE_METRICS = ["poly_1", "poly_5", "poly_10", "exp_2", "exp_5", "exp_10"]
@@ -29,7 +32,7 @@ def parse_args():
     parser.add_argument("--khcore-metrics", nargs="+", default=KHCORE_METRICS)
     parser.add_argument("--fcore-metrics", nargs="+", default=FCORE_METRICS)
     parser.add_argument("--cohesive-metrics", nargs="+", default=COHESIVE_METRICS)
-    parser.add_argument("--output-dir", type=Path, default=SCRIPT_DIR / "semi_supervised_synthetic_results")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "reruns" / "synthetic")
     return parser.parse_args()
 
 
@@ -199,6 +202,7 @@ def summarize(train_df: pd.DataFrame, test_df: pd.DataFrame) -> tuple[pd.DataFra
 
 def main() -> int:
     args = parse_args()
+    args.output_dir = rerun_directory(args.output_dir)
     configs = discover_configs(args.graph_root, args.graph_type, args.configs)
     metrics_by_family = {
         "khcore": args.khcore_metrics,

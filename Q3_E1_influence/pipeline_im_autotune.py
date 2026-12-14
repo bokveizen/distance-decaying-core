@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.append(str(SCRIPT_DIR))
 sys.path.append(str(ROOT / "scripts"))
+from experiment_output import rerun_directory
 
 import pipeline_im as pim  # noqa: E402
 from metric_catalog import COHESIVE_METRICS, DATASETS, FCORE_METRICS, KHCORE_METRICS  # noqa: E402
@@ -40,7 +41,7 @@ def parse_args():
     parser.add_argument("--datasets", nargs="+", default=DATASETS)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--metric-root", type=Path, default=ROOT / "metric")
-    parser.add_argument("--output-root", type=Path, default=SCRIPT_DIR / "pipeline_im_results")
+    parser.add_argument("--output-root", type=Path, default=ROOT / "reruns" / "influence-pipeline")
     parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument(
         "--ic-probs",
@@ -442,7 +443,7 @@ def main():
         args.random_repeats = min(args.random_repeats, 2)
         args.base_seeds = args.base_seeds[:1]
 
-    output_dir = output_dir_for(args)
+    output_dir = rerun_directory(output_dir_for(args))
     eval_rows = []
     selection_rows = []
 

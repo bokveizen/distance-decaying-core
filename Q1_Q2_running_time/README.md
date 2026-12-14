@@ -8,7 +8,7 @@ This folder contains the source code for evaluating the running time of differen
 - Source code files:
   - `../src/main_naive.cpp`: the naive peeling algorithm
     - Use `--runtime-breakdown` to print detailed runtime breakdown and analysis
-  - `../src/main_ours.cpp`: the proposed algorithm
+  - `../src/main_ours.cpp`: BiFiPeel
     - Use `--no-gf` to disable global filters
     - Use `--no-lf` to disable local filters
     - Use `--no-fb` to disable fallback from-scratch updates
@@ -24,6 +24,8 @@ This folder contains the source code for evaluating the running time of differen
   - `../build/Q1_Q2_running_time/`: compiled executables
 
 ## How to run
+
+Run the following commands from `Q1_Q2_running_time/` after extracting the inputs as described in the [root README](../README.md).
 
 ### 1. Compile the code
 

@@ -7,9 +7,9 @@ This folder contains the source code for evaluating different core models for se
 - Corresponding evaluation: Q3-E3
 - Source code files:
   - `../src/KHCore.cpp` and `../src/KHCore.h`: computational algorithm for distance-generalized core decomposition
-    - The source code is cloned from [the official repository](https://github.com/BITDataScience/khcore).
+    - The baseline is adapted from [the official repository](https://github.com/BITDataScience/khcore).
     - **Reference:** Dai et al. "Scaling up distance-generalized core decomposition." CIKM'21
-  - `../src/main_ours.cpp`: the proposed algorithm for distance-decaying core decomposition
+  - `../src/main_ours.cpp`: BiFiPeel for distance-decaying core decomposition
   - `../src/Q3_E3_landmark/compute_errors.cpp`: estimation error computation
   - `generate_landmarks.py`: landmark generation
   - `read_res.py`: result analysis
@@ -52,6 +52,8 @@ One node per line. The current shared metric set is:
 
 ## How to run
 
+Run the following commands from `Q3_E3_landmark/` after extracting the inputs as described in the [root README](../README.md).
+
 ### 1. Compute the metrics
 
 ```bash
@@ -87,7 +89,7 @@ python read_res.py
 
 ### 5. Run the semi-supervised held-out evaluation
 
-The final evaluation selects the metric configuration on sampled training
+With precomputed scores, skip steps 1–4. The evaluation selects the metric configuration on sampled training
 pairs and evaluates it on disjoint held-out pairs:
 
 ```bash
@@ -99,7 +101,7 @@ python semi_supervised_landmark_eval.py \
   --tie-seeds 0 1 2 3 4 5 6 7 8 9
 ```
 
-The retained outputs are under `semi_supervised_landmark_results/`.
+New CSVs go to `../reruns/landmarks/`. The saved results are under `semi_supervised_landmark_results/`.
 
 For each graph we draw 50,000 evaluation pairs and remove the union of
 all tuning pairs across five landmark budgets and five pair seeds. Reversed

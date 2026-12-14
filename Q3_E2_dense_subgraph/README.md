@@ -7,13 +7,13 @@ This folder contains the source code for evaluating different core models for de
 - Corresponding evaluation: Q3-E2
 - Source code files:
   - `../src/KHCore.cpp` and `../src/KHCore.h`: computational algorithm for distance-generalized core decomposition
-    - The source code is cloned from [the official repository](https://github.com/BITDataScience/khcore).
+    - The baseline is adapted from [the official repository](https://github.com/BITDataScience/khcore).
     - **Reference:** Dai et al. "Scaling up distance-generalized core decomposition." CIKM'21
-  - `../src/main_ours.cpp`: the proposed algorithm for distance-decaying core decomposition
+  - `../src/main_ours.cpp`: BiFiPeel for distance-decaying core decomposition
   - `gen_graph.py`: generating random graphs with planted dense subgraphs
   - `read_res.py`: result analysis
   - `run_khcore.sh`: the script for running the distance-generalized core decomposition
-  - `run_ours.sh`: the script for running the proposed algorithm
+  - `run_ours.sh`: the script for running BiFiPeel
   - `../build/Q3_E2_dense_subgraph/`: compiled executables
 
 ## How to run
@@ -120,15 +120,14 @@ Outputs are written to `pipeline_dense_results/detail.csv` and
 ### 5. Run the large synthetic semi-supervised AUROC evaluation
 
 ```bash
-python -m pip install networkit
-python gen_pipeline_graphs.py \
+python gen_pipeline_graphs.py --output-root generated_graphs_scaled2000 \
   --n-total 2000 \
   --planted-sizes 100 200 300 400 \
   --p-within 0.03 \
   --p-backgrounds 0.001 0.003 0.005 \
   --n-generate 20 \
   --seed 4242
-python generate_pipeline_metrics.py \
+python generate_pipeline_metrics.py --graph-root generated_graphs_scaled2000 --metric-root metric_scaled2000 \
   --graph-types er_stress \
   --graph-indices 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 \
   --metrics khcore_1 khcore_2 khcore_3 khcore_4 khcore_5 khcore_6 \
@@ -137,10 +136,10 @@ python generate_pipeline_metrics.py \
   --khcore-threads 4 \
   --omp-threads 4 \
   --force
-python semi_supervised_synthetic_eval.py
+python semi_supervised_synthetic_eval.py --graph-root generated_graphs_scaled2000 --metric-root metric_scaled2000
 ```
 
-The semi-supervised evaluator infers `n_total` from each generated config name,
+New CSVs go to `../reruns/synthetic/`. The semi-supervised evaluator infers `n_total` from each generated config name,
 uses graph IDs `0`--`9` for parameter selection, and reports held-out AUROC on
 graph IDs `10`--`19`.
 
@@ -159,4 +158,4 @@ python heldout_tiebreak_ss_eval.py \
   --test-fraction 0.20
 ```
 
-The retained outputs are under `heldout_tiebreak_ss_results/`.
+New CSVs go to `../reruns/heldout/`. The retained outputs are under `heldout_tiebreak_ss_results/`.

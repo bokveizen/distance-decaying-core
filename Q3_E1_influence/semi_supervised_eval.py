@@ -10,6 +10,7 @@ from scipy.stats import pearsonr, spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "scripts"))
+from experiment_output import rerun_directory
 
 from metric_catalog import COHESIVE_METRICS, DATASETS, FCORE_METRICS, KHCORE_METRICS
 
@@ -71,7 +72,7 @@ def parse_args():
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("semi_supervised_results"),
+        default=ROOT / "reruns" / "influence",
         help="Directory where CSV outputs will be written.",
     )
     parser.add_argument(
@@ -248,6 +249,7 @@ def write_csv(file_path: Path, rows, fieldnames):
 
 def main():
     args = parse_args()
+    args.output_dir = rerun_directory(args.output_dir)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     family_order = list(FAMILY_CANDIDATES.keys())
     fixed_metric_order = list(FIXED_METRICS)

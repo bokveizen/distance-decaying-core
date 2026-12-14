@@ -21,6 +21,7 @@ from sklearn.metrics import roc_auc_score
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.append(str(ROOT / "scripts"))
+from experiment_output import rerun_directory
 sys.path.append(str(ROOT / "Q3_E1_influence"))
 sys.path.append(str(ROOT / "Q3_E2_dense_subgraph"))
 sys.path.append(str(ROOT / "Q3_E3_landmark"))
@@ -41,10 +42,12 @@ VARIANT_FACTORS = {
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Evaluate +/-5% DDF perturbations around selected Q3 f-core metrics.")
-    parser.add_argument("--output-dir", type=Path, default=SCRIPT_DIR / "results")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "reruns" / "sensitivity")
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--metric-root", type=Path, default=ROOT / "metric")
     parser.add_argument("--khcore-threads", type=int, default=16)
+    parser.add_argument("--smoke", action="store_true", help="One example per task, for workflow checks only")
+    parser.add_argument("--graph-root", type=Path, default=ROOT / "Q3_E2_dense_subgraph" / "generated_graphs_scaled2000")
     parser.add_argument("--skip-e1-pipeline", action="store_true")
     parser.add_argument("--skip-e3-landmark", action="store_true")
     return parser.parse_args()
@@ -240,6 +243,8 @@ def run_e1_influence(args, downstream_rows: list[dict], structural_rows: list[di
         & (detail["selection_scope"] == "setting")
         & (detail["train_ratio"].astype(float) == 0.05)
     ]
+    if args.smoke:
+        detail = detail.head(1)
     for _, row in detail.iterrows():
         dataset = str(row["dataset"])
         selected_metric = str(row["fcore_metric"])
@@ -296,11 +301,12 @@ def load_scores_from_path(metric_path: Path, nodes: list[int]) -> dict[int, floa
 
 def run_e1_pipeline(args, downstream_rows: list[dict], structural_rows: list[dict]) -> None:
     root = ROOT / "Q3_E1_influence" / "pipeline_im_results" / "ic10_pipeline_ratio020025030_kgrid_multiseed5_rr2000_5000_20000"
-    for seed_budget in [5, 10, 20]:
-        run_dir = root / f"k{seed_budget}_ratio030"
-        selection = pd.read_csv(run_dir / "selection_detail.csv")
-        selection = selection[selection["method"] == "fcore_auto"]
-        eval_detail = pd.read_csv(run_dir / "eval_detail.csv")
+    grid = pd.read_csv(root / "grid_eval_detail_normalized.csv")
+    for seed_budget in ([5] if args.smoke else [5, 10, 20]):
+        eval_detail = grid[(grid.seed_budget == seed_budget) & (grid.candidate_ratio == .30)]
+        selection = eval_detail[eval_detail.method == "fcore_auto"].rename(columns={"metric": "selected_metric"})
+        if args.smoke:
+            selection = selection.head(1)
         eval_by_key = {
             (r.dataset, float(r.parameter), int(r.base_seed), r.method): float(r.eval_spread)
             for r in eval_detail.itertuples(index=False)
@@ -373,18 +379,15 @@ def load_planted_nodes(path: Path) -> set[int]:
     return {int(line.strip()) for line in path.read_text().splitlines() if line.strip()}
 
 
-def synthetic_metric_path(metric_root: Path, graph_type: str, config: str, graph_index: int, metric: str) -> Path:
-    return metric_root / graph_type / config / str(graph_index) / f"{metric}.txt"
-
-
 def run_e2_planted(args, downstream_rows: list[dict], structural_rows: list[dict]) -> None:
-    graph_root = ROOT / "Q3_E2_dense_subgraph" / "generated_graphs_scaled2000"
-    metric_root = ROOT / "Q3_E2_dense_subgraph" / "metric_scaled2000"
+    graph_root = args.graph_root
     generated_root = args.output_dir / "generated_metrics" / "synthetic_scaled2000"
     selection = pd.read_csv(ROOT / "Q3_E2_dense_subgraph" / "semi_supervised_synthetic_scaled2000_results" / "selection_summary.csv")
     selection = selection[selection["family"] == "fcore"]
     setting_summary = pd.read_csv(ROOT / "Q3_E2_dense_subgraph" / "semi_supervised_synthetic_scaled2000_results" / "summary_by_setting.csv")
     setting_summary = {r.config: r for r in setting_summary.itertuples(index=False)}
+    if args.smoke:
+        selection = selection.head(1)
     for _, row in selection.iterrows():
         graph_type = str(row["graph_type"])
         config = str(row["config"])
@@ -398,23 +401,15 @@ def run_e2_planted(args, downstream_rows: list[dict], structural_rows: list[dict
         )
         scores_by_variant = defaultdict(list)
         instance = f"{config}"
-        for graph_index in range(10, 20):
+        for graph_index in range(10, 11 if args.smoke else 20):
             graph_path = graph_root / graph_type / config / f"graph_{graph_index}.txt"
             planted = load_planted_nodes(graph_root / graph_type / config / f"planted_nodes_{graph_index}.txt")
             y_true = np.array([1 if node in planted else 0 for node in range(n_total)], dtype=int)
-            selected_path = synthetic_metric_path(metric_root, graph_type, config, graph_index, selected_metric)
             variant_paths = {}
             for variant, metric_name in variant_names.items():
-                if metric_name == selected_metric:
-                    metric_path = selected_path
-                else:
-                    metric_path = run_get_metric(
-                        graph_path,
-                        f"{graph_type}/{config}/{graph_index}",
-                        generated_root,
-                        metric_name,
-                        args,
-                    )
+                metric_path = run_get_metric(
+                    graph_path, f"{graph_type}/{config}/{graph_index}", generated_root, metric_name, args
+                )
                 variant_paths[variant] = metric_path
                 metric_scores = load_metric_scores(metric_path)
                 y_score = np.array([metric_scores.get(node, 0.0) for node in range(n_total)], dtype=float)
@@ -424,7 +419,7 @@ def run_e2_planted(args, downstream_rows: list[dict], structural_rows: list[dict
                 "dense_subgraph_er",
                 f"{instance}|graph={graph_index}",
                 selected_metric,
-                selected_path,
+                variant_paths["selected"],
                 variant_paths,
             )
         for variant, values in scores_by_variant.items():
@@ -479,6 +474,8 @@ def run_e2_heldout(args, downstream_rows: list[dict], structural_rows: list[dict
     metric_cache = {}
     generated_root = args.output_dir / "generated_metrics" / "heldout_train"
     edge_root = args.output_dir / "heldout_train_edges"
+    if args.smoke:
+        selection = selection.head(1)
     for _, row in selection.iterrows():
         dataset = str(row["dataset"])
         split_seed = int(row["split_seed"])
@@ -506,12 +503,7 @@ def run_e2_heldout(args, downstream_rows: list[dict], structural_rows: list[dict
         for variant, metric_name in variant_names.items():
             metric_key = (split_key, metric_name)
             if metric_key not in metric_cache:
-                if metric_name == selected_metric:
-                    metric_path = ROOT / "Q3_E2_dense_subgraph" / "heldout_tiebreak_ss_results" / "train_metrics" / split_key / f"{metric_name}.txt"
-                    if not metric_path.exists():
-                        metric_path = run_get_metric(train_path, split_key, generated_root, metric_name, args)
-                else:
-                    metric_path = run_get_metric(train_path, split_key, generated_root, metric_name, args)
+                metric_path = run_get_metric(train_path, split_key, generated_root, metric_name, args)
                 metric_cache[metric_key] = (metric_path, heldout.load_scores(metric_name, metric_path.parent, nodes, train_adj))
             metric_path, scores = metric_cache[metric_key]
             variant_paths[variant] = metric_path
@@ -540,13 +532,15 @@ def run_e2_heldout(args, downstream_rows: list[dict], structural_rows: list[dict
                     "best_competitor_score": best_competitor,
                 }
             )
-        selected_path = ROOT / "Q3_E2_dense_subgraph" / "heldout_tiebreak_ss_results" / "train_metrics" / split_key / f"{selected_metric}.txt"
+        selected_path = variant_paths["selected"]
         add_structural_rows(structural_rows, "dense_subgraph_pipeline", instance, selected_metric, selected_path, variant_paths)
 
 
 def run_e3_landmark(args, downstream_rows: list[dict], structural_rows: list[dict]) -> None:
     selection = pd.read_csv(ROOT / "Q3_E3_landmark" / "semi_supervised_landmark_results" / "selection_summary.csv")
     selection = selection[selection["family"] == "fcore"]
+    if args.smoke:
+        selection = selection.head(1)
     for dataset, dataset_rows in selection.groupby("dataset", sort=True):
         selected_metrics = sorted(set(dataset_rows["selected_metric"]))
         metric_names = sorted({metric_variant(metric, factor) for metric in selected_metrics for factor in VARIANT_FACTORS.values()})
@@ -710,6 +704,11 @@ def write_manifest(args, downstream_rows, structural_rows, elapsed):
 
 def main() -> int:
     args = parse_args()
+    args.output_dir = rerun_directory(args.output_dir)
+    if args.smoke:
+        args.output_dir = args.output_dir / "smoke"
+    if not (args.graph_root / "er_stress").is_dir():
+        raise SystemExit("Generate the planted graphs first. See Q3_DDF_sensitivity/README.md.")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter()
     downstream_rows: list[dict] = []

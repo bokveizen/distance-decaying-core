@@ -7,17 +7,19 @@ This folder contains the source code for evaluating how the running time of our 
 - Corresponding evaluation: Q4
 - Source code files:
   - `../src/main_naive.cpp`: the naive peeling algorithm
-  - `../src/main_ours.cpp`: the proposed algorithm
+  - `../src/main_ours.cpp`: BiFiPeel
   - `../src/Q4_scalability/bfs_traversal.cpp`: BFS traversal
   - `../src/Q4_scalability/bfs_subgraph.cpp`: subgraph generation based on BFS traversal sequence
   - `generate_bfs.sh`: script for generating BFS traversal sequences
   - `generate_subgraph.sh`: script for generating subgraphs based on BFS traversal sequences
   - `generate_lastfm.sh`: script for generating subgraphs for the LastFM dataset
   - `run_lastfm_naive.sh`: script for running the naive peeling algorithm on the generated subgraphs
-  - `run_lastfm_ours.sh`: script for running the proposed algorithm on the generated subgraphs
+  - `run_lastfm_ours.sh`: script for running BiFiPeel on the generated subgraphs
   - `../build/Q4_scalability/`: compiled executables
 
 ## How to run
+
+Run the LastFM commands and the plotting script from `Q4_scalability/` after extracting the inputs as described in the [root README](../README.md).
 
 The retained `results/` directory contains the compact final Pokec runtime and
 mechanism CSVs. Extract `pokec_data.tar.gz` from the repository root with
@@ -47,17 +49,18 @@ Check the log files in the `log` folder. The paper-facing Pokec records are in
 `results/pokec_scalability.csv`; detailed approximate timing and counters are
 in `results/sampling_breakdown.csv`.
 
-To rerun Sampling-Approx on a published subgraph after `make approx`, use:
+To rerun Sampling-Approx on a published subgraph from the **repository root**, run
 
 ```bash
+make approx
 ./ours_approx/build/main_ours_approx \
   -i data/subgraphs_pokec/pokec_snowball_seed42_640000.txt \
-  -o output/pokec_640000_poly1_rate001.txt \
+  -o ours_approx/build/pokec_640000_poly1_rate001.txt \
   -d poly -p 1 --approx-sample-rate 0.01 --approx-seed 1 \
   -kg 2 -kl 2 -t 0.01 --runtime-breakdown
 ```
 
-Regenerate the Pokec scalability figure with:
+From `Q4_scalability/`, regenerate the Pokec scalability figure with
 
 ```bash
 python plot_figure3_pokec_scalability.py

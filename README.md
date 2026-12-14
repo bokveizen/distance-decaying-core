@@ -93,6 +93,14 @@ make extract-data extract-precomputed
 
 These targets verify the [archive checksums](ARTIFACTS.sha256) and extract 23 real-world graphs, Pokec and its subgraphs, precomputed core and baseline scores, and IC and SIR simulations. Run `python3 scripts/case_study.py` to reproduce Tables 3, 12, and 44.
 
+### Local evaluation outputs
+
+The Q3 paper evaluations write new CSVs under the ignored `reruns/` directory.
+The [results inventory](RESULTS.md) lists the saved reference files.
+For a short test covering all five downstream tasks after extraction, run
+`make smoke-sensitivity`. See the [sensitivity guide](Q3_DDF_sensitivity/README.md)
+for the full workflow.
+
 ### Find an experiment
 
 | Paper section | Question | Code and instructions |

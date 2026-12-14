@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.append(str(ROOT / "scripts"))
+from experiment_output import rerun_directory
 
 from metric_catalog import COHESIVE_METRICS, FCORE_METRICS, KHCORE_METRICS  # noqa: E402
 
@@ -47,7 +48,7 @@ def parse_args():
         description="Run validation-tuned held-out tie-break DSD on real graphs."
     )
     parser.add_argument("--graph-root", type=Path, default=ROOT / "data")
-    parser.add_argument("--output-dir", type=Path, default=SCRIPT_DIR / "heldout_tiebreak_ss_results")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "reruns" / "heldout")
     parser.add_argument("--datasets", nargs="+", default=DEFAULT_DATASETS)
     parser.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     parser.add_argument("--candidate-fractions", nargs="+", type=float, default=[0.05, 0.10, 0.20])
@@ -693,6 +694,7 @@ def run_instance(dataset, split_seed, nodes, edges, args):
 
 def main():
     args = parse_args()
+    args.output_dir = rerun_directory(args.output_dir)
     validate_args(args)
     if args.smoke:
         args.datasets = [dataset for dataset in ["web-polblogs", "soc-wiki-Vote"] if dataset in args.datasets]

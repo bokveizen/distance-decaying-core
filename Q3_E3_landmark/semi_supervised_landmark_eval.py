@@ -16,6 +16,7 @@ from scipy.sparse.csgraph import shortest_path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.append(str(ROOT / "scripts"))
+from experiment_output import rerun_directory
 
 from metric_catalog import COHESIVE_METRICS, DATASETS, FCORE_METRICS, KHCORE_METRICS
 
@@ -36,7 +37,7 @@ def parse_args():
     parser.add_argument("--datasets", nargs="+", default=DATASETS)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--metric-dir", type=Path, default=ROOT / "metric")
-    parser.add_argument("--output-dir", type=Path, default=SCRIPT_DIR / "semi_supervised_landmark_results")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "reruns" / "landmarks")
     parser.add_argument("--train-pairs", type=int, default=5000)
     parser.add_argument("--eval-pairs", type=int, default=50000)
     parser.add_argument("--pair-seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
@@ -398,6 +399,7 @@ def evaluate_dataset(dataset: str, args):
 
 def main() -> int:
     args = parse_args()
+    args.output_dir = rerun_directory(args.output_dir)
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     train_rows = []

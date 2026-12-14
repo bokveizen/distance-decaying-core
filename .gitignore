@@ -46,3 +46,9 @@ ours_approx/results_breakdown/
 # Local manuscript and packaging artifacts
 latex_ws/
 *.zip
+
+# Local evaluations and generated plots
+/reruns/
+/Q4_scalability/results/scala_pokec_exact_approx.pdf
+/Q3_E2_dense_subgraph/*pipeline*results/
+/Q3_E1_influence/pipeline_im_results/reproduced_final_grid/

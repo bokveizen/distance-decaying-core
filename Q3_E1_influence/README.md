@@ -7,9 +7,9 @@ This folder contains the source code for evaluating different core models for id
 - Corresponding evaluation: Q3-E1
 - Source code files:
   - `../src/KHCore.cpp` and `../src/KHCore.h`: computational algorithm for distance-generalized core decomposition
-    - The source code is cloned from [the official repository](https://github.com/BITDataScience/khcore).
+    - The baseline is adapted from [the official repository](https://github.com/BITDataScience/khcore).
     - **Reference:** Dai et al. "Scaling up distance-generalized core decomposition." CIKM'21
-  - `../src/main_ours.cpp`: the proposed algorithm for distance-decaying core decomposition
+  - `../src/main_ours.cpp`: BiFiPeel for distance-decaying core decomposition
   - `../src/Q3_E1_influence/influence_{IC/SIR}_each_node.cpp`: simulation of IC/SIR model
   - `read_res.py`: result analysis
   - `semi_supervised_eval.py`: semi-supervised metric-family selection and evaluation
@@ -52,6 +52,8 @@ One node per line. The current shared metric set is:
 
 ## How to run
 
+Run the following commands from `Q3_E1_influence/` after extracting the inputs as described in the [root README](../README.md).
+
 ### 1. Run the simulation
 
 ```bash
@@ -81,8 +83,13 @@ python read_res.py
 
 ### 4. Run the semi-supervised evaluation
 
+With the precomputed inputs you can skip steps 1–3. New CSVs go to
+`../reruns/influence/`. Compare them with `semi_supervised_results_q3e1_revision/`.
+For Tables 2 and 16, use the `setting` rows with `train_ratio=0.05`.
+Average the held-out correlations with equal weight per graph.
+
 ```bash
-python semi_supervised_eval.py --output-dir semi_supervised_results_q3e1_revision
+python semi_supervised_eval.py
 ```
 
 This script assumes:
@@ -146,12 +153,12 @@ python pipeline_im_autotune.py \
   --smoke
 ```
 
-The final paper experiment uses ten IC probabilities, budgets 3/5/10/20,
+The saved grid uses ten IC probabilities, budgets 3/5/10/20,
 candidate ratios 0.20/0.25/0.30, five independent base seeds, and independent
-RR sets for selection, tuning, and evaluation. Reproduce its run grid with:
+RR sets for selection, tuning, and evaluation. Table 4 uses budgets 5, 10 and 20 at ratio 0.30. To reproduce the grid, run
 
 ```bash
-root=pipeline_im_results/reproduced_final_grid
+root=../reruns/influence-grid
 for k in 3 5 10 20; do
   for ratio in 0.20 0.25 0.30; do
     ratio_tag=${ratio/./}
@@ -168,9 +175,3 @@ python summarize_pipeline_kgrid.py "$root"
 
 The retained aggregate outputs are under
 `pipeline_im_results/ic10_pipeline_ratio020025030_kgrid_multiseed5_rr2000_5000_20000/`.
-
-For Tables 2 and 16 filter the dataset summaries to selection_scope=setting
-and train_ratio=0.05. Select using the sampled nodes only. Every tuned and
-fixed score uses the same remaining nodes for evaluation. The *_heldout_*
-columns replace the earlier *_all_* columns. Use the dataset means with
-equal graph weights. The dataset selection scope is an additional diagnostic.

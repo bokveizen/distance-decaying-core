@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.append(str(ROOT / "scripts"))
+from experiment_output import rerun_directory
 
 from metric_catalog import COHESIVE_METRICS, DATASETS, FCORE_METRICS, KHCORE_METRICS
 
@@ -40,7 +41,7 @@ def parse_args():
     parser.add_argument("--datasets", nargs="+", default=DATASETS)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--metric-root", type=Path, default=ROOT / "metric")
-    parser.add_argument("--output-dir", type=Path, default=SCRIPT_DIR / "pipeline_im_results")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "reruns" / "influence-pipeline")
     parser.add_argument("--models", nargs="+", choices=["IC", "SIR"], default=["IC"])
     parser.add_argument("--ic-probs", nargs="+", type=float, default=[0.01, 0.05, 0.10])
     parser.add_argument("--sir-betas", nargs="+", type=float, default=[0.05, 0.17, 0.35])
@@ -489,6 +490,7 @@ def run_sir_setting(args, dataset, nodes, adjacency, beta, seed_budget, candidat
 
 def main():
     args = parse_args()
+    args.output_dir = rerun_directory(args.output_dir)
     if args.smoke:
         args.seed_budgets = args.seed_budgets[:1]
         args.candidate_ratios = args.candidate_ratios[:1]

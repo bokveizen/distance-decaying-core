@@ -2,11 +2,15 @@
 """Aggregate fixed-ratio/fixed-budget pipeline influence sweep outputs."""
 
 import argparse
+import sys
 import csv
 import math
 from collections import Counter, defaultdict
 from pathlib import Path
 
+
+sys.path.append(str(Path(__file__).resolve().parents[1] / "scripts"))
+from experiment_output import rerun_directory
 
 METHODS_NO_DEGREE = [
     "trussness",
@@ -237,6 +241,7 @@ def main():
     parser.add_argument("root", type=Path)
     args = parser.parse_args()
 
+    args.root = rerun_directory(args.root)
     run_dirs = collect_run_dirs(args.root)
     if not run_dirs:
         raise SystemExit(f"No completed run dirs found under {args.root}")
