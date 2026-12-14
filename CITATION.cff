@@ -1,7 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite the KDD 2027 paper when using this software."
+message: "Please cite the KDD 2027 paper and the archived software and data (doi:10.5281/zenodo.25184301)."
 title: "Distance-Decaying Core Decomposition"
 type: software
+version: "1.0.0"
+doi: "10.5281/zenodo.25184301"
 authors: &authors
   - {family-names: Bu, given-names: Fanchen}
   - {family-names: Miyauchi, given-names: Atsushi}

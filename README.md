@@ -2,7 +2,7 @@
 
 **KDD 2027** · Fanchen Bu, Atsushi Miyauchi, Yeongho Kim, Jaewan Chun, Kijung Shin, and Francesco Bonchi
 
-[Paper (12 pages)](paper/camera-ready.pdf) · [Full paper with extended appendix](paper/full-paper.pdf) · [Reproduce the results](PAPER_RESULTS.md) · [Citation](#citation)
+[Paper (12 pages)](paper/camera-ready.pdf) · [Full paper with extended appendix](paper/full-paper.pdf) · [Reproduce the results](PAPER_RESULTS.md) · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25184301) · [Citation](#citation)
 
 How much should a node two hops away contribute to a node’s coreness? **Distance-decaying cores** let that contribution decrease with shortest-path distance. The model generalizes classical $k$-cores and distance-generalized $(k,h)$-cores.
 
@@ -14,10 +14,10 @@ In this example, classical coreness ties the path with the star. Two-hop corenes
 
 ## Quick start
 
-For exact decomposition on Linux, you need Git, GNU Make, and a C++17 compiler with OpenMP support. The following commands use `g++` and skip the large Pokec download. Python is optional for these examples.
+For exact decomposition on Linux, you need Git, GNU Make, and a C++17 compiler with OpenMP support. The following commands use `g++` and skip the large Pokec download. If you extracted the Zenodo archive, start in its top-level directory and skip the first two commands. Python is optional for these examples.
 
 ```bash
-GIT_LFS_SKIP_SMUDGE=1 git clone --branch camera-ready https://github.com/bokveizen/distance-decaying-core.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/bokveizen/distance-decaying-core.git
 cd distance-decaying-core
 make core
 build/Q1_Q2_running_time/main_ours -i tests/data/toy_graph.txt -o build/coreness.txt -d poly -p 5
@@ -82,7 +82,7 @@ make validate
 
 ### Download and extract the datasets
 
-Install Git LFS for the Pokec archive (about 285 MB). The [data guide](data/README.md) covers graph sources, preprocessing, and distribution terms.
+The Zenodo archive includes all five input archives. If you downloaded it, skip both `git lfs` commands and start with `make validate-archives`. For a Git clone, install Git LFS for the Pokec archive (about 285 MB). The [data guide](data/README.md) covers graph sources, preprocessing, and distribution terms.
 
 ```bash
 git lfs install --local
@@ -117,7 +117,9 @@ Shared implementations are in [src](src/), evaluation utilities in [scripts](scr
 
 ## Citation
 
-If you use this code or the experimental results, please cite our [KDD 2027 paper](paper/camera-ready.pdf). Machine-readable metadata is available in [CITATION.cff](CITATION.cff).
+If you use this code or the experimental results, please cite our [KDD 2027 paper](paper/camera-ready.pdf). To identify the exact code and data used, also cite the archived release below. [CITATION.cff](CITATION.cff) provides machine-readable metadata for both works.
+
+> Fanchen Bu, Atsushi Miyauchi, Yeongho Kim, Jaewan Chun, Kijung Shin, and Francesco Bonchi. *Distance-Decaying Core Decomposition* (version 1.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25184301](https://doi.org/10.5281/zenodo.25184301)
 
 ```bibtex
 @inproceedings{bu2027distance,
