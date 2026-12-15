@@ -56,7 +56,8 @@ def plot(data, output):
         ax.margins(y=.1)
     axes[0].set_ylabel("Relative runtime")
     axes[0].legend(loc="upper left", fontsize=8, frameon=False)
-    fig.savefig(output)
+    with plt.rc_context({"pdf.fonttype": 42, "ps.fonttype": 42}):
+        fig.savefig(output)
     plt.close(fig)
 
 
