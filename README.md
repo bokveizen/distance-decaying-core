@@ -2,7 +2,7 @@
 
 **KDD 2027** · Fanchen Bu, Atsushi Miyauchi, Yeongho Kim, Jaewan Chun, Kijung Shin, and Francesco Bonchi
 
-[Paper (12 pages)](paper/camera-ready.pdf) · [Full paper with extended appendix](paper/full-paper.pdf) · [Reproduce the results](PAPER_RESULTS.md) · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25184301) · [Citation](#citation)
+[![arXiv:2612.23693](https://img.shields.io/badge/arXiv-2612.23693-b31b1b.svg)](https://arxiv.org/abs/2612.23693) · [Paper (12 pages)](paper/camera-ready.pdf) · [Full paper with extended appendix](paper/full-paper.pdf) · [Reproduce the results](PAPER_RESULTS.md) · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25184301) · [Citation](#citation)
 
 How much should a node two hops away contribute to a node’s coreness? **Distance-decaying cores** let that contribution decrease with shortest-path distance. The model generalizes classical $k$-cores and distance-generalized $(k,h)$-cores.
 
